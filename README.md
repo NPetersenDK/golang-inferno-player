@@ -117,6 +117,8 @@ When running on a Raspberry Pi with multiple network interfaces (for example, bu
 Set DANTE_INTERFACE in your compose file to the network interface connected to the Dante network:
 - DANTE_INTERFACE=eth1
 
+VLAN sub-interfaces work too (`DANTE_INTERFACE=eth0.15`). `ip link` shows them as `eth0.15@eth0`; the `@eth0` suffix is only the parent and is stripped automatically.
+
 The entrypoint script automatically:
 1. Points the PTPv1 listener at that interface, so the media clock is measured from the Dante grandmaster reachable there.
 2. Sets INFERNO_BIND_IP to that interface, routing all Dante audio multicast and mDNS traffic through it.

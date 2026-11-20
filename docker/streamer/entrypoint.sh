@@ -6,6 +6,9 @@ echo " Starting Dante Audio Hub Container (via Inferno) "
 echo "=================================================="
 
 DANTE_IFACE="${DANTE_INTERFACE:-${INFERNO_BIND_IP:-}}"
+# `ip link` prints VLAN/sub-interfaces as "eth0.15@eth0"; the real name is the
+# part before '@', so accept a value pasted straight from that output.
+DANTE_IFACE="${DANTE_IFACE%%@*}"
 
 if [ -z "$DANTE_IFACE" ]; then
     DANTE_IFACE="$(ip route | grep default | awk '{print $5}' | head -n1)"
